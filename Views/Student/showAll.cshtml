@@ -1,0 +1,15 @@
+﻿@model List<student>
+ 
+<table class="table table-bordered table-hover">
+	
+	@foreach(var item in Model)
+	{
+		<tr>
+		<td>@item.Id</td>
+		<td>@item.Name</td>
+		<td>
+				<img src="/images/@item.ImageUrl" width="150px" height="150px" alt="Alternate Text" />
+		</td>
+		</tr>
+	}
+</table>

@@ -1,0 +1,20 @@
+﻿@model Employee
+@{
+    ViewData["Title"] = "Employees Details";
+}
+
+<h1>Details</h1>
+
+
+<h2> @Model.Name</h2>
+<h1>@ViewData["msg"]</h1>
+<h3> Temprture: @(ViewBag.temp-10)</h3>
+<h2> Color :  @ViewBag.color</h2>
+
+
+<select class="form form-control">
+    @foreach (var item in ViewBag.branches)
+    {
+        <option>@item</option>
+    }
+</select>

@@ -1,0 +1,22 @@
+﻿@model EmpColorBranchTempViewModel
+
+
+@{
+    ViewData["Title"] = "  View Model  DetailsVM";
+}
+
+<h1> @Model.EmpName status: </h1>
+
+<h2> First Name :@Model.EmpName</h2>
+<h2> Department Name: @Model.DeptName</h2>
+<h4> Salary :@Model.Salary</h4>
+
+<label for="car">Location</label>
+<select id="car" name="car">
+    Location
+    @foreach(var item in Model.Branches)
+    {
+        <option>@item</option>
+    }
+</select>
+

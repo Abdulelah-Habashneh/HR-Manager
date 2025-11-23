@@ -1,0 +1,43 @@
+﻿@model List<Employee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 style="color:darkred; font-weight:bold  ">Employee </h1>
+
+<a style= "margin-left:15px;font-size:30px;margin:10px "   asp-action="New" asp-controller="Employee" class="text-decoration-none"><i class="fa-solid fa-user-plus"></i></a>
+
+<table class="table table-bordered table-hover">
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Salary</th>
+        <th>Job Title</th>
+        <th>Image</th>
+        <th>Address</th>
+        <th>Departmetn</th>
+
+
+        @foreach(var item in Model)
+        {
+            <tr> 
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Salary</td>
+                <td>@item.jobTitle</td>
+                 <td>@item.imageUrl</td>
+                 <td>@item.Address</td>
+                  <td>@item.DepartmentID</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id"> <i class="fa-solid fa-pen-to-square"></i></a>
+                <a asp-action="Delete" asp-route-id="@item.Id"> <i class="fa-solid fa-circle-minus"></i></a>
+                @* href="/Employee/Edit/@item.Id" *@
+                @* i class="fa-solid fa-pen-to-square" *@
+                </td>
+            </tr>
+        }
+    </tr>
+    
+</table>

@@ -1,0 +1,65 @@
+﻿@model Employee
+@{
+    ViewData["Title"] = "New";
+    SelectList deptOption = new SelectList(ViewBag.DeptList,"Id","Name");
+}
+
+<h1 style="color:darkred; font-weight:bold  ">Add New Employee</h1>
+<form method="post" asp-action="SaveNew" asp-controller="Employee"  >
+
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+
+    <div>
+        <label asp-for="Salary"></label>
+        <input asp-for="Salary" class="form form-control" />
+        <span asp-validation-for="Salary" class="text-danger"> </span>
+       
+    </div>
+
+
+    <div>
+        <label asp-for="jobTitle"></label>
+        <input asp-for="jobTitle" class="form form-control" />
+        <span asp-validation-for="jobTitle" class="text-danger"></span>
+    </div>
+
+
+    <div>
+        <label asp-for="Address"></label>
+        <input asp-for="Address" class="form form-control" />
+        <span asp-validation-for="Address" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label asp-for="imageUrl"></label>
+        <input asp-for="imageUrl" class="form form-control" />
+        <span asp-validation-for="imageUrl" class="text-danger"></span>
+    </div>
+
+
+    <div>
+        <label asp-for="DepartmentID"></label>
+        <select asp-for="DepartmentID" class="form form-control" asp-items="deptOption">
+            <option value="0">--Select Department</option>
+        </select>
+        <span asp-validation-for="DepartmentID" class="text-danger"></span>
+    </div>
+
+
+
+    <input type="submit" class="btn btn-success " />
+
+    <a asp-action="Index" class="btn btn-primary"> Back To Add Page </a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
+
+

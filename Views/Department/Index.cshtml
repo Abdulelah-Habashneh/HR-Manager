@@ -1,0 +1,29 @@
+﻿@model List<Department>
+@{
+    ViewData["Title"] = "Department Index";
+    Layout = "Advanced_Layout";
+
+}
+
+<h1>Index</h1>
+
+<a href="/Department/Add" class="btn btn-success">New</a>
+
+ <table class="table table-hover table-bordered">
+     <tr>
+         <th>No.</th>
+        <th>Name</th>
+        <th>Manager name</th>
+     </tr>
+    @foreach(var item in Model)
+    {
+        <tr>
+            <td>@item.Id</td>
+            <td>@item.Name</td>
+            <td>@item.managerName</td>
+            <td >
+                <a asp-action="Delete" asp-route-id="@item.Id"><i class="fa-solid fa-delete-left"></i> </a>
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,76 @@
+﻿@model empWithDeptListViewModel
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1 style="color:darkred; font-weight:bold  ">Edit Employee</h1>
+
+
+<form method="post" asp-action="saveEdit" asp-controller="Employee" asp-route-id="@Model.Id" >
+    @* action="/Employee/saveEdit/@Model.Id" *@
+
+
+
+
+    @* <input type="hidden" name="id" value="@Model.Id" /> *@ 
+
+    <div>
+        @* <label>Name</label>
+        <input type="text" name="Name" value="@Model.Name" id="Name" class="form form-control" />
+ *@
+    @*     @Html.LabelFor(e=>e.Name)
+        @Html.EditorFor(e=>e.Name) *@
+       @*  @Html.TextBoxFor(e=>e.Name,
+          new { style="color:red" ,  @class ="form form-control"}) *@
+
+
+        <input type="hidden" asp-for="Id" />
+
+          <label asp-for="Name"></label>
+          <input asp-for="Name" class=" form form-control" />
+
+
+        <label>Salary</label>
+        <input type="number" name="Salary" value="@Model.Salary" id="Salary" class="form form-control" />
+
+
+        <label>jobTitle</label>
+        <input type="text" name="jobTitle" value="@Model.jobTitle" id="jobTitle" class="form form-control" />
+
+
+        <label>imageUrl</label>
+        <input type="text" name="imageUrl" value="@Model.imageUrl" id="imageUrl" class="form form-control" />
+
+
+        <label>Address</label>
+        <input type="text" name="Address" value="@Model.Address" id="Address" class="form form-control" />
+
+
+        <label>Department Name</label>
+      @*   <input type="text" name="DepartmentID" value="@Model.DepartmentID" id="DepartmentID" class="form form-control" /> *@
+        <select name="DepartmentID" id="DepartmentID"  class="form form-control">
+            @foreach(var deptItem in Model.DeptList)
+            {
+                if(Model.DepartmentID==deptItem.Id)
+                {
+                    <option value="@deptItem.Id" selected >@deptItem.Name</option>
+                }
+                else
+                {
+                    <option value="@deptItem.Id">@deptItem.Name</option>
+
+                }
+            }
+
+        </select>
+
+   
+        <input type="submit" value="Save" class="btn btn-primary" />
+
+        <a asp-action="Index" asp-controller="Employee" class="btn btn-primary" >Back</a>
+
+       
+    </div>
+
+
+</form>
